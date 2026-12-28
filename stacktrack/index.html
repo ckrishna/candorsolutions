@@ -20,7 +20,7 @@
     .wrap { max-width: var(--maxw); margin: 0 auto; padding: 24px; }
     header { display:flex; align-items:center; gap:16px; padding:12px 0 24px; }
     header img { width:40px; height:40px; border-radius:12px; }
-    nav { margin-left:auto; display:flex; gap:16px; }
+    header nav { margin-left:auto; display:flex; gap:16px; }
     .hero { display:grid; grid-template-columns: 1fr; gap:24px; background: linear-gradient(180deg,#141835, #0f1222); padding: 32px; border-radius: var(--radius); border:1px solid #23284a; }
     .hero .hcols { display:grid; grid-template-columns: 1fr 1fr; gap:24px; }
     .hero h1 { margin:.2rem 0 0; font-size: clamp(28px, 4vw, 44px); line-height:1.1; }
@@ -39,10 +39,13 @@
       .hero .hcols { grid-template-columns: 1fr; }
       .features, .screens { grid-template-columns: 1fr; }
     }
+    .site{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 20px;font-size:.95rem;color:var(--muted)}
+    .site a{display:inline-flex;align-items:center;min-height:32px}
   </style>
 </head>
 <body>
   <div class="wrap">
+    <nav class="site" aria-label="Site"><a href="/">&larr; Candor Solutions</a></nav>
     <header>
       <img src="/stacktrack/assets/icon-1024.png" alt="StackTrack app icon" />
       <strong>StackTrack</strong>
