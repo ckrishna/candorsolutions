@@ -15,9 +15,11 @@ body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Robot
 a{color:var(--accent2)}
 .wrap{max-width:900px;margin:0 auto;padding:24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.site{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 20px;font-size:.95rem;color:var(--muted)}
+.site a{display:inline-flex;align-items:center;min-height:32px}
 header{display:flex;align-items:center;gap:16px;margin:12px 0 20px}
 header img{width:40px;height:40px;border-radius:12px}
-nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+header nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
 footer{margin:24px 0;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 h1,h2,h3{margin-top:0}h2{margin-top:28px}.card>h2:first-child{margin-top:0}
 p,li,dd{line-height:1.6}
@@ -41,7 +43,7 @@ pre{background:#0b0e1c;border:1px solid var(--line);border-radius:12px;padding:1
 </head>
 <body>
   <div class="wrap">
-    <header><a href="/discshelf/">&larr; Back to Disc Shelf</a></header>
+    <nav class="site" aria-label="Site"><a href="/">&larr; Candor Solutions</a><span aria-hidden="true">/</span><a href="/discshelf/">Disc Shelf</a></nav>
 
     <main class="card">
       <h1>Privacy Policy — Disc Shelf</h1>
