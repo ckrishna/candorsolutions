@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>How to Publish an iPhone App on the App Store | Candor Solutions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A step-by-step checklist for publishing an iPhone app on the App Store, from the developer account to App Review.">
+  <meta name="theme-color" content="#0f1222">
+  <link rel="canonical" href="https://candorsolutions.us/app-store-guide/">
+  <link rel="icon" type="image/png" href="/assets/candor-logo.png">
+  <style>
+    :root{--bg:#0f1222;--card:#161a2e;--muted:#9aa5b5;--text:#eef2ff;--accent2:#60a5fa;--line:#23284a;--radius:16px}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    a{color:var(--accent2)}
+    :focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+    h2:focus{outline:none}
+    .wrap{max-width:900px;margin:0 auto;padding:24px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+    header{display:flex;align-items:center;gap:12px;margin:12px 0 20px}
+    header a{display:flex;align-items:center;gap:12px;color:var(--text);font-weight:700;text-decoration:none}
+    header img{width:36px;height:36px;border-radius:10px}
+    footer{margin:24px 0;color:var(--muted);line-height:1.6}
+    h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 12px}
+    h2,h3{margin:0}
+    p,li,dd{line-height:1.6}
+    .tag{color:var(--muted)}
+    .lead{font-size:1.05rem;color:#cdd6f4;margin:8px 0 0}
+    .btn{display:inline-block;padding:12px 16px;border-radius:12px;background:#2563eb;color:#fff;font-weight:600;text-decoration:none}
+    .btn.secondary{background:#243145;color:#cfe1ff;border:1px solid #31415d}
+    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0 16px}
+    .tabs a{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:#cdd6f4;font-weight:600;font-size:.95rem;line-height:1.25;text-decoration:none}
+    .tabs a:hover{border-color:#3b4a7a}
+    .tabs a[aria-selected=true]{background:#2563eb;border-color:#2563eb;color:#fff}
+    .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#243145;color:#cfe1ff;font-size:.85rem}
+    [aria-selected=true] .n{background:#fff;color:#1d4ed8}
+    .done .n{background:#a7f3d0;color:#064e3b}
+    .panel{margin-bottom:16px;scroll-margin-top:16px}
+    .js .panel{display:none}
+    .js .panel.on{display:block}
+    .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+    .steps{list-style:none;margin:20px 0 0;padding:0}
+    .step{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+    .step input{width:22px;height:22px;margin:2px 0 0;accent-color:#2563eb;cursor:pointer}
+    .step h3{font-size:1.08rem;line-height:1.4}
+    .step label{cursor:pointer}
+    .step input:checked+div h3{color:var(--muted);text-decoration:line-through}
+    .step p,.step ul{margin:8px 0 0}
+    .step ul{padding-left:20px}
+    .scroll{overflow-x:auto;margin-top:10px}
+    table{border-collapse:collapse;width:100%}
+    th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);line-height:1.5}
+    code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;color:#a7f3d0;overflow-wrap:anywhere}
+    dl{margin:20px 0 0}
+    dt{font-weight:700;padding-top:16px;border-top:1px solid var(--line)}
+    dd{margin:6px 0 16px;color:#cdd6f4}
+    .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .saved{display:none;align-items:center;gap:8px 16px;flex-wrap:wrap}
+    .js .saved{display:flex}
+    .saved button{background:none;border:0;padding:8px 0;color:var(--accent2);font:inherit;text-decoration:underline;cursor:pointer}
+    @media(max-width:800px){.wrap{padding:16px}.card{padding:18px}.tabs{grid-template-columns:1fr 1fr}.pager .btn{flex:1 1 100%;text-align:center}.pager span{display:none}}
+    @media print{body{background:#fff;color:#000}.js .panel{display:block}.card{background:#fff;border:0;padding:0}.tabs,.pager,.saved,header{display:none!important}.lead,dd,.tag,a,code,.step input:checked+div h3{color:#000}}
+  </style>
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <div class="wrap">
+    <header><a href="/"><img src="/assets/candor-logo.png" alt="">Candor Solutions</a></header>
+
+    <main>
+    <h1>How to publish an iPhone app on the App Store</h1>
+    <p class="lead">You have an app that runs in Xcode. This checklist takes it from there to Apple’s review, one section at a time.</p>
+
+    <nav class="tabs" aria-label="Sections">
+      <a href="#prepare" id="tab-prepare" data-tab="prepare"><span class="n">1</span><span>Prepare</span></a>
+      <a href="#test" id="tab-test" data-tab="test"><span class="n">2</span><span>Test on iPhone</span></a>
+      <a href="#register" id="tab-register" data-tab="register"><span class="n">3</span><span>Create the app</span></a>
+      <a href="#listing" id="tab-listing" data-tab="listing"><span class="n">4</span><span>Store page</span></a>
+      <a href="#privacy" id="tab-privacy" data-tab="privacy"><span class="n">5</span><span>Privacy and price</span></a>
+      <a href="#upload" id="tab-upload" data-tab="upload"><span class="n">6</span><span>Upload and TestFlight</span></a>
+      <a href="#submit" id="tab-submit" data-tab="submit"><span class="n">7</span><span>Submit</span></a>
+      <a href="#fixes" id="tab-fixes" data-tab="fixes"><span class="n">?</span><span>Common problems</span></a>
+    </nav>
+
+    <section class="card panel" id="prepare" aria-labelledby="h-prepare">
+      <div class="top"><h2 id="h-prepare" tabindex="-1">1. Prepare</h2><span class="count tag" data-count="prepare"></span></div>
+      <p class="lead">Get the account, the permissions and the web pages in place. Some of these can take days, so start here.</p>
+      <ol class="steps">
+        <li class="step">
+          <input type="checkbox" id="prepare-1">
+          <div><h3><label for="prepare-1">Join the Apple Developer Program</label></h3><p>It costs 99 USD a year. <a href="https://developer.apple.com/help/account/membership/program-enrollment">Enroll</a> as one of these:</p><ul><li><strong>Individual:</strong> the store shows your legal name as the seller.</li><li><strong>Organization:</strong> the store shows the company name. You need a legal entity, a free D-U-N-S Number, a company website and an email address on that domain. Apple verifies these before you can pay.</li></ul></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="prepare-2">
+          <div><h3><label for="prepare-2">Accept Apple’s latest agreement</label></h3><p>Sign in at <a href="https://developer.apple.com/account">developer.apple.com/account</a> and accept any new license agreement shown there. Only the Account Holder can do this. Until it’s accepted, signing in Xcode fails and you can’t add an app.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="prepare-3">
+          <div><h3><label for="prepare-3">Check that your data sources allow a public app</label></h3><p>If your app uses someone else’s data, images or service, read their terms before you build around them. Look for limits on commercial use, required credits, how long you may store data, and daily request limits. A free plan that is fine for personal use may not cover a public app.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="prepare-4">
+          <div><h3><label for="prepare-4">Pick a name and check that it’s free</label></h3><p>Search the App Store for it. The store name can have up to 30 characters and must be unique, so have a second choice ready. The name under the icon on the phone can be shorter than the store name.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="prepare-5">
+          <div><h3><label for="prepare-5">Put a support page and a privacy policy online</label></h3><p>Apple needs a working web address for each. The support page must show a real way to contact you. The privacy policy should say what the app stores, what it sends and to whom. Link the privacy policy inside the app too.</p></div>
+        </li>
+      </ol>
+      <div class="pager"><span></span><a class="btn" href="#test">Next: Test on iPhone</a></div>
+    </section>
+
+    <section class="card panel" id="test" aria-labelledby="h-test">
+      <div class="top"><h2 id="h-test" tabindex="-1">2. Test on iPhone</h2><span class="count tag" data-count="test"></span></div>
+      <p class="lead">Run the app on a real phone before you upload anything. The camera, for one, can’t be tested properly in the simulator.</p>
+      <ol class="steps">
+        <li class="step">
+          <input type="checkbox" id="test-1">
+          <div><h3><label for="test-1">Set up signing in Xcode</label></h3><p>Click the project’s top row in the left sidebar, select your app under <strong>Targets</strong>, then open <strong>Signing &amp; Capabilities</strong>. Turn on <strong>Automatically manage signing</strong> and choose your team.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="test-2">
+          <div><h3><label for="test-2">Connect your iPhone</label></h3><p>Use a cable the first time. Unlock the phone, tap <strong>Trust</strong> and enter your passcode. Xcode may need a few minutes to prepare the phone.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="test-3">
+          <div><h3><label for="test-3">Turn on Developer Mode</label></h3><p>On the iPhone, open <strong>Settings &gt; Privacy &amp; Security &gt; Developer Mode</strong>, turn it on and tap <strong>Restart</strong>. After the restart, confirm with <strong>Enable</strong> and your passcode. The option only appears once you’ve started connecting the phone to a Mac.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="test-4">
+          <div><h3><label for="test-4">Run the app and use it for real</label></h3><p>Choose your iPhone at the top of Xcode and press <strong>Run</strong>. Then check these:</p><ul><li>A first launch with no data</li><li>Every permission prompt, including what happens if you say no</li><li>No internet connection</li><li>Dark mode and large text</li><li>Every link</li></ul></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="test-5">
+          <div><h3><label for="test-5">Check what ships inside the app</label></h3><p>Remove test data, placeholder text and personal files. Anything built into the app, including an API key, can be extracted by someone determined.</p></div>
+        </li>
+      </ol>
+      <div class="pager"><a class="btn secondary" href="#prepare">Back: Prepare</a><a class="btn" href="#register">Next: Create the app</a></div>
+    </section>
+
+    <section class="card panel" id="register" aria-labelledby="h-register">
+      <div class="top"><h2 id="h-register" tabindex="-1">3. Create the app</h2><span class="count tag" data-count="register"></span></div>
+      <p class="lead">Tell Apple the app exists. You do this once for each app.</p>
+      <ol class="steps">
+        <li class="step">
+          <input type="checkbox" id="register-1">
+          <div><h3><label for="register-1">Register a bundle ID</label></h3><p>In <a href="https://developer.apple.com/account/resources/identifiers/list">Identifiers</a>, click <strong>+</strong>, then choose <strong>App IDs</strong> and <strong>App</strong>. Keep <strong>Explicit</strong> and enter an ID such as <code>com.yourcompany.yourapp</code>. Tick only the capabilities your app uses, then click <strong>Continue</strong> and <strong>Register</strong>.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="register-2">
+          <div><h3><label for="register-2">Match the ID in Xcode</label></h3><p>The Bundle Identifier under <strong>Signing &amp; Capabilities</strong> must be exactly the same. You can’t change it after the first upload.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="register-3">
+          <div><h3><label for="register-3">Create the app in App Store Connect</label></h3><p>In <a href="https://appstoreconnect.apple.com/apps">App Store Connect</a>, click <strong>+</strong> and choose <strong>New App</strong>. Fill in:</p><ul><li><strong>Platform:</strong> iOS</li><li><strong>Name:</strong> the store name, up to 30 characters</li><li><strong>Primary language</strong></li><li><strong>Bundle ID:</strong> the one you just registered. Refresh the page if it isn’t listed.</li><li><strong>SKU:</strong> a private code of your own, such as <code>yourapp</code>. It can’t be changed later.</li><li><strong>User Access:</strong> Full Access, unless you want to limit which team members see the app</li></ul></div>
+        </li>
+      </ol>
+      <div class="pager"><a class="btn secondary" href="#test">Back: Test on iPhone</a><a class="btn" href="#listing">Next: Store page</a></div>
+    </section>
+
+    <section class="card panel" id="listing" aria-labelledby="h-listing">
+      <div class="top"><h2 id="h-listing" tabindex="-1">4. Store page</h2><span class="count tag" data-count="listing"></span></div>
+      <p class="lead">Everything people see before they download. All of it is in App Store Connect, under your app.</p>
+      <ol class="steps">
+        <li class="step">
+          <input type="checkbox" id="listing-1">
+          <div><h3><label for="listing-1">Take the screenshots</label></h3><p>Upload 1 to 10 for each screen size, as PNG or JPEG without transparency. For an iPhone app, Apple asks for at least one at the medium size. It’s worth making both sets:</p><div class="scroll"><table><thead><tr><th>iPhone size</th><th>Portrait pixels</th></tr></thead><tbody><tr><td>Medium, Dynamic Island</td><td>1206 × 2622 or 1179 × 2556</td></tr><tr><td>Large, Dynamic Island</td><td>1320 × 2868, 1290 × 2796 or 1260 × 2736</td></tr></tbody></table></div><p>Show the real app, and use sample content you have the rights to. Other sizes are on <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/">Apple’s list</a>.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="listing-2">
+          <div><h3><label for="listing-2">Write the text</label></h3><div class="scroll"><table><thead><tr><th>Field</th><th>Limit</th><th>Needed?</th></tr></thead><tbody><tr><td>Subtitle</td><td>30 characters</td><td>Optional</td></tr><tr><td>Promotional text</td><td>170 characters</td><td>Optional</td></tr><tr><td>Description</td><td>4,000 characters</td><td>Yes</td></tr><tr><td>Keywords</td><td>100 bytes, separated by commas</td><td>Yes</td></tr><tr><td>Support URL</td><td>Full address</td><td>Yes</td></tr><tr><td>Marketing URL</td><td>Full address</td><td>Optional</td></tr><tr><td>Copyright</td><td>Year and owner, such as 2026 Example LLC</td><td>Yes</td></tr></tbody></table></div><p>Don’t repeat your app’s name in the keywords, and don’t use the names of other apps or companies.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="listing-3">
+          <div><h3><label for="listing-3">Fill in App Information</label></h3><p>Choose a primary category. Under <strong>Content Rights</strong>, say whether the app shows third-party content. If it does, you confirm that you have the right to use it.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="listing-4">
+          <div><h3><label for="listing-4">Answer the age rating questions</label></h3><p>In <strong>App Information</strong>, click <strong>Set Up Age Ratings</strong>. Answer for everything a person could come across, including content from an outside service. Apple works out the rating from your answers.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="listing-5">
+          <div><h3><label for="listing-5">Deal with encryption</label></h3><p>If the app only uses standard HTTPS connections built into iOS, you normally have no documents to upload. Set <code>ITSAppUsesNonExemptEncryption</code> to <code>NO</code> in the app’s Info settings to skip the question on each upload. If you use your own or unusual encryption, <a href="https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations">read Apple’s rules</a> first.</p></div>
+        </li>
+      </ol>
+      <div class="pager"><a class="btn secondary" href="#register">Back: Create the app</a><a class="btn" href="#privacy">Next: Privacy and price</a></div>
+    </section>
+
+    <section class="card panel" id="privacy" aria-labelledby="h-privacy">
+      <div class="top"><h2 id="h-privacy" tabindex="-1">5. Privacy and price</h2><span class="count tag" data-count="privacy"></span></div>
+      <p class="lead">Tell people what happens to their data, what the app costs and where it’s sold.</p>
+      <ol class="steps">
+        <li class="step">
+          <input type="checkbox" id="privacy-1">
+          <div><h3><label for="privacy-1">Answer the App Privacy questions</label></h3><p>Open <strong>App Privacy</strong>, add your privacy policy address and click <strong>Get Started</strong>. For Apple, “collect” means sending data off the phone so that you or your partners can keep access to it for longer than needed to answer the request. Outside services and code you add count too, so check <a href="https://developer.apple.com/app-store/app-privacy-details/">the full definition</a>.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="privacy-2">
+          <div><h3><label for="privacy-2">Publish the privacy answers</label></h3><p>Click <strong>Publish</strong> on that page. This only publishes your answers. It doesn’t release the app, and you can update them later.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="privacy-3">
+          <div><h3><label for="privacy-3">Set the price</label></h3><p>Open <strong>Pricing and Availability</strong> and choose a base country and price. A free app is 0.00. To charge for the app or for anything in it, the Account Holder also needs to accept the paid apps agreement and add bank and tax details in <strong>Business</strong>.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="privacy-4">
+          <div><h3><label for="privacy-4">Choose the countries</label></h3><p>Two places need extra thought:</p><ul><li><strong>European Union:</strong> you declare whether you’re a “trader”. If you are, your address, phone number and email are shown on the store page there. Read <a href="https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/">Apple’s trader page</a> before you choose.</li><li><strong>China mainland:</strong> there are <a href="https://developer.apple.com/help/app-store-connect/manage-compliance-information/view-china-mainland-compliance-information/">extra compliance requirements</a>. You can leave it out and add it later.</li></ul></div>
+        </li>
+      </ol>
+      <div class="pager"><a class="btn secondary" href="#listing">Back: Store page</a><a class="btn" href="#upload">Next: Upload and TestFlight</a></div>
+    </section>
+
+    <section class="card panel" id="upload" aria-labelledby="h-upload">
+      <div class="top"><h2 id="h-upload" tabindex="-1">6. Upload and TestFlight</h2><span class="count tag" data-count="upload"></span></div>
+      <p class="lead">Send the finished build to Apple, then install it the way a customer would.</p>
+      <ol class="steps">
+        <li class="step">
+          <input type="checkbox" id="upload-1">
+          <div><h3><label for="upload-1">Check your Xcode version</label></h3><p>Apple currently requires Xcode 26 or later with the iOS 26 SDK. <strong>From April 2027</strong>, uploads must use the iOS 27 SDK or later and support iOS 15 or later as the minimum. <a href="https://developer.apple.com/app-store/submitting/">Check the current rule</a>.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="upload-2">
+          <div><h3><label for="upload-2">Set the version and build number</label></h3><p>A first release is usually version 1.0, build 1. Raise the build number each time you upload the same version again.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="upload-3">
+          <div><h3><label for="upload-3">Archive the app</label></h3><p>At the top of Xcode, choose <strong>Any iOS Device</strong> instead of a phone or simulator. Then choose <strong>Product &gt; Archive</strong>. When the Archives window opens, check that it shows the right bundle ID.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="upload-4">
+          <div><h3><label for="upload-4">Upload it</label></h3><p>Click <strong>Distribute App</strong>, choose <strong>App Store Connect</strong> and click <strong>Distribute</strong>. Apple processes the build and emails you when it’s ready.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="upload-5">
+          <div><h3><label for="upload-5">Install it with TestFlight</label></h3><p>In App Store Connect, open <strong>TestFlight</strong>. Click <strong>+</strong> next to <strong>Internal Testing</strong>, name the group, then add yourself and the build. Install Apple’s TestFlight app on your phone and accept the invitation.</p><p>You can have up to 100 internal testers, who must be users on your App Store Connect account. Up to 10,000 outside testers are possible, but their first build may need a review. A build works for 90 days. You don’t send test results to Apple.</p></div>
+        </li>
+      </ol>
+      <div class="pager"><a class="btn secondary" href="#privacy">Back: Privacy and price</a><a class="btn" href="#submit">Next: Submit</a></div>
+    </section>
+
+    <section class="card panel" id="submit" aria-labelledby="h-submit">
+      <div class="top"><h2 id="h-submit" tabindex="-1">7. Submit</h2><span class="count tag" data-count="submit"></span></div>
+      <p class="lead">The last checks, the button that sends the app to Apple, and what happens next.</p>
+      <ol class="steps">
+        <li class="step">
+          <input type="checkbox" id="submit-1">
+          <div><h3><label for="submit-1">Attach the build</label></h3><p>Open <strong>Distribution</strong> and your version, such as 1.0. In the <strong>Build</strong> section, click <strong>+</strong> and choose the build you tested.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="submit-2">
+          <div><h3><label for="submit-2">Help the reviewer</label></h3><p>Under <strong>App Review Information</strong>, add a name, email and phone number with country code. If the app needs a login, give a demo account that won’t expire. If not, untick <strong>Sign-in required</strong>.</p><p>In <strong>Notes</strong>, list short steps to try the main feature. Explain anything unusual, such as an empty first screen, a permission request or special hardware.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="submit-3">
+          <div><h3><label for="submit-3">Choose how it’s released</label></h3><p>Under <strong>App Store Version Release</strong>, choose automatic or manual. With manual, you pick the moment after approval by clicking <strong>Release This Version</strong>.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="submit-4">
+          <div><h3><label for="submit-4">Submit for review</label></h3><p>Click <strong>Save</strong>, then <strong>Add for Review</strong>. If something is missing, Apple lists it. Nothing is sent until you click <strong>Submit for Review</strong>.</p></div>
+        </li>
+        <li class="step">
+          <input type="checkbox" id="submit-5">
+          <div><h3><label for="submit-5">Wait for the answer</label></h3><p>Apple says it reviews at least 50% of submissions within 24 hours and 90% within 48 hours, and emails you when the status changes.</p><ul><li><strong>Approved:</strong> after release, the app can take up to 24 hours to show in the store. Then add the store link to your website.</li><li><strong>Rejected:</strong> this is common and fixable. Read the message in App Store Connect, fix the problem or reply with an explanation, and submit again. <a href="https://developer.apple.com/distribute/app-review/">Apple’s review page</a> lists the usual reasons.</li></ul></div>
+        </li>
+      </ol>
+      <div class="pager"><a class="btn secondary" href="#upload">Back: Upload and TestFlight</a><a class="btn" href="#fixes">Next: Common problems</a></div>
+    </section>
+
+    <section class="card panel" id="fixes" aria-labelledby="h-fixes">
+      <div class="top"><h2 id="h-fixes" tabindex="-1">Common problems</h2></div>
+      <p class="lead">Messages and surprises you may run into on the way, and what usually fixes them.</p>
+      <dl>
+        <dt>“PLA Update available” when signing</dt><dd>Apple has a new license agreement. The Account Holder accepts it at <a href="https://developer.apple.com/account">developer.apple.com/account</a>. Wait a few minutes, then click <strong>Try Again</strong> in Xcode.</dd>
+        <dt>“codesign wants to access key” asks for a password</dt><dd>It wants the password you use to log in to your Mac, not your Apple Account password. Click <strong>Always Allow</strong>, or it will keep asking. If your current password fails, the keychain may still use an older one.</dd>
+        <dt>“The developer disk image could not be mounted”</dt><dd>Xcode is often older than the iOS version on your phone. Update Xcode, and macOS first if the new Xcode needs it. If the versions already match, restart the phone and the Mac.</dd>
+        <dt>The bundle ID isn’t available</dt><dd>Bundle IDs are unique across all of Apple. Look in your Identifiers list first, because Xcode may have registered it for you. If it isn’t there, another team has it, possibly a personal team of your own. Register a different ID and change it in Xcode to match.</dd>
+        <dt>The app name is already taken</dt><dd>Add a few words that describe the app, such as “Example: Recipe Box”. The name under the icon can stay short.</dd>
+        <dt>The new bundle ID installs a second, empty app</dt><dd>The phone treats a different bundle ID as a different app with its own data. Export anything you need from the old app before you delete it.</dd>
+        <dt>Xcode asks to replace the running app</dt><dd>Click <strong>Replace</strong>. It stops the app that Xcode is running now. It doesn’t delete the app or its data.</dd>
+        <dt>The build doesn’t show in App Store Connect</dt><dd>Wait for the email that says processing is finished, then refresh. If it never arrives, look for an email from Apple that describes a problem with the upload.</dd>
+        <dt>App Store Connect asks for encryption documents</dt><dd>If the app only uses standard HTTPS, you normally upload nothing there. See the encryption step under <a href="#listing">Store page</a>.</dd>
+        <dt>TestFlight asks for a group name</dt><dd>That box is a label for your testers, such as “Family”. It isn’t the build number.</dd>
+      </dl>
+      <div class="pager"><a class="btn secondary" href="#submit">Back: Submit</a><span></span></div>
+    </section>
+
+    <div class="saved tag"><span>Your ticks are saved only in this browser.</span><button type="button" id="reset">Clear all ticks</button></div>
+    </main>
+
+    <footer>
+      <div>Checked against Apple’s pages in December 2026. Apple changes its rules and screens, so follow Apple where they differ. This is an independent guide, not affiliated with or endorsed by Apple, and not legal advice.</div>
+      <div style="margin-top:12px">© <span id="y">2026</span> Candor Solutions LLC • <a href="mailto:info@candorsolutions.us">info@candorsolutions.us</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var KEY = 'app-store-guide';
+      var tabs = [].slice.call(document.querySelectorAll('.tabs a'));
+      var panels = [].slice.call(document.querySelectorAll('.panel'));
+      var boxes = [].slice.call(document.querySelectorAll('.step input'));
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+
+      document.getElementById('y').textContent = new Date().getFullYear();
+      document.querySelector('.tabs').setAttribute('role', 'tablist');
+      tabs.forEach(function (t) {
+        t.setAttribute('role', 'tab');
+        t.setAttribute('aria-controls', t.dataset.tab);
+      });
+      panels.forEach(function (p) {
+        p.setAttribute('role', 'tabpanel');
+        p.setAttribute('aria-labelledby', 'tab-' + p.id);
+      });
+
+      function show(id) {
+        if (!panels.some(function (p) { return p.id === id; })) id = panels[0].id;
+        panels.forEach(function (p) { p.classList.toggle('on', p.id === id); });
+        tabs.forEach(function (t) {
+          var on = t.dataset.tab === id;
+          t.setAttribute('aria-selected', on);
+          t.tabIndex = on ? 0 : -1;
+        });
+      }
+      function go(id, focusTab) {
+        if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+        show(id);
+        if (focusTab) document.getElementById('tab-' + id).focus();
+      }
+      function count() {
+        panels.forEach(function (p) {
+          var all = p.querySelectorAll('.step input').length;
+          if (!all) return;
+          var done = p.querySelectorAll('.step input:checked').length;
+          p.querySelector('.count').textContent = done + ' of ' + all + ' done';
+          var tab = document.getElementById('tab-' + p.id);
+          tab.classList.toggle('done', done === all);
+          tab.querySelector('.n').textContent = done === all ? '✓' : panels.indexOf(p) + 1;
+        });
+      }
+      function save() {
+        saved = {};
+        boxes.forEach(function (b) { if (b.checked) saved[b.id] = 1; });
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+        count();
+      }
+
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function (e) { e.preventDefault(); go(t.dataset.tab); });
+        t.addEventListener('keydown', function (e) {
+          var to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+          if (e.key === ' ') { e.preventDefault(); go(t.dataset.tab); }
+          if (to === undefined) return;
+          e.preventDefault();
+          go(tabs[(to + tabs.length) % tabs.length].dataset.tab, true);
+        });
+      });
+      // Links inside a section open the other section at its heading.
+      document.querySelectorAll('.panel a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          var id = a.getAttribute('href').slice(1);
+          go(id);
+          document.getElementById(id).scrollIntoView();
+          document.getElementById('h-' + id).focus({ preventScroll: true });
+        });
+      });
+      window.addEventListener('popstate', function () { show(location.hash.slice(1)); });
+      boxes.forEach(function (b) { b.checked = !!saved[b.id]; b.addEventListener('change', save); });
+      document.getElementById('reset').addEventListener('click', function () {
+        boxes.forEach(function (b) { b.checked = false; });
+        save();
+      });
+
+      count();
+      show(location.hash.slice(1));
+      if (location.hash) window.scrollTo(0, 0);
+    })();
+  </script>
+</body>
+</html>
