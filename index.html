@@ -20,6 +20,7 @@
     .brand img{width:32px; height:32px; border-radius:10px}
     .hero{background:linear-gradient(180deg,#141835,#0f1222); border:1px solid var(--line); border-radius:var(--r); padding:28px; text-align:center}
     .hero h1{margin:.3rem 0 .6rem; font-size:clamp(26px,4vw,40px)}
+    .pitch{max-width:38em; margin:0 auto 18px; color:#cfd6ea; font-size:1.1rem; line-height:1.55}
     .muted{color:#cfd6ea}
     .pill{display:inline-block; padding:6px 12px; border-radius:999px; background:#1b2342; border:1px solid #2a3863; color:#cfe1ff; font-size:.9rem}
     .section{margin-top:18px; background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:22px}
@@ -31,6 +32,17 @@
     .cta{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:12px}
     .btn{display:inline-block; padding:12px 16px; border-radius:12px; background:var(--brand); color:#fff; font-weight:600}
     .btn.secondary{background:#243145; color:#cfe1ff; border:1px solid #31415d}
+    .index{list-style:none; margin:0; padding:0}
+    .index a{display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:16px; align-items:center; padding:14px 0; border-top:1px solid var(--line); color:var(--text)}
+    .index li:first-child a{border-top:0}
+    .index a:hover{text-decoration:none} .index a:hover strong{text-decoration:underline}
+    .index img,.index svg{width:52px; height:52px; border-radius:12px; display:block}
+    .index strong{display:block; font-size:1.05rem}
+    .index .kind{color:var(--soft); font-size:.9rem; text-align:right}
+    .links{margin-left:auto; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px 16px}
+    .brand{white-space:nowrap}
+    @media (max-width:560px){ .index a{grid-template-columns:52px minmax(0,1fr)} .index .kind{grid-column:2; text-align:left; margin-top:-12px} }
+    @media (max-width:430px){ .nav{flex-wrap:wrap} .links{width:100%; margin-left:0; justify-content:flex-start} }
     footer{margin:26px 0 8px; color:var(--soft); text-align:center}
     @media (max-width:820px){ .cols{grid-template-columns:1fr} }
   </style>
@@ -44,26 +56,42 @@
         <img src="/assets/candor-logo.png" alt="Candor Solutions">
         <span>Candor Solutions</span>
       </div>
-      <div style="margin-left:auto"><a href="#contact">Contact</a></div>
+      <div class="links"><a href="#made">Apps</a><a href="/chetan/">About</a><a href="#contact">Contact</a></div>
     </div>
 
     <!-- hero -->
     <section class="hero">
       <span class="pill">Applied AI & Agent Services</span>
-      <h1>Practical AI you can ship</h1>
+      <h1>From AI idea to working product</h1>
+      <p class="pitch">I’ve spent 15+ years leading enterprise technology programs, most recently in AI automation and M&amp;A integration. I’ll help you pick the AI ideas worth doing, build them, and get people using them.</p>
       <div class="cta">
-        <a class="btn" href="mailto:info@candorsolutions.us">Email Us</a>
-        <!--<a class="btn secondary" href="/stacktrack/">See StackTrack</a>-->
+        <a class="btn" href="mailto:chetan@candorsolutions.us">Email me</a>
       </div>
     </section>
 
+    <!-- apps and guides: add one <li> for each new app -->
+    <section id="made" class="section" aria-labelledby="made-title">
+      <h2 id="made-title">Apps and guides</h2>
+      <ul class="index">
+        <li><a href="https://epl.candorsolutions.us/"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#3b1a5e"/><path d="M15 46V32M30 46V14M45 46V24" fill="none" stroke="#6dfc93" stroke-width="9" stroke-linecap="round"/></svg><span><strong>EPL Fantasy League</strong><span class="soft">Live league standings, with AI help on form and captain picks</span></span><span class="kind">Web app</span></a></li>
+        <li><a href="/stacktrack/"><img src="/assets/stacktrack-icon-160.png" alt=""><span><strong>StackTrack</strong><span class="soft">Track poker night buy-ins and settle up at the end</span></span><span class="kind">iPhone app</span></a></li>
+        <li><a href="/discshelf/"><img src="/assets/discshelf-icon-160.png" alt=""><span><strong>Disc Shelf</strong><span class="soft">Check which movies you already own on disc</span></span><span class="kind">iPhone app, coming soon</span></a></li>
+        <li><a href="/app-store-guide/"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#6ee7b7"/><path d="M14 20l4 4 7-8M14 38l4 4 7-8M32 21h15M32 39h15" fill="none" stroke="#0f1222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>How to publish an iPhone app</strong><span class="soft">A step-by-step App Store checklist</span></span><span class="kind">Guide</span></a></li>
+      </ul>
+    </section>
+
+    <!-- about -->
+    <section class="section" aria-labelledby="about-title">
+      <h2 id="about-title">Who’s behind Candor</h2>
+      <p class="soft" style="margin:0">Chetan Krishna, a technical problem solver in the Bay Area, California. <a href="/chetan/">Meet Chetan</a></p>
+    </section>
 
     <!-- contact -->
     <section id="contact" class="section" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
-      <p class="soft">Tell us about your use case. We’ll propose a lightweight path to a measurable pilot.</p>
+      <p class="soft">Tell me about your use case. I’ll propose a small pilot with results you can measure.</p>
       <div class="cta">
-        <a class="btn" href="mailto:info@candorsolutions.us">info@candorsolutions.us</a>
+        <a class="btn" href="mailto:chetan@candorsolutions.us">chetan@candorsolutions.us</a>
       </div>
     </section>
 
