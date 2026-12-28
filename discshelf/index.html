@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Disc Shelf — Movie Disc Collection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Disc Shelf shows whether you already own a movie on 4K, Blu-ray or DVD before you buy it again.">
+  <link rel="canonical" href="https://candorsolutions.us/discshelf/">
+  <link rel="icon" type="image/png" href="/discshelf/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/discshelf/assets/apple-touch-icon-180.png">
+  <style>
+:root{--bg:#0f1222;--card:#161a2e;--muted:#9aa5b5;--text:#eef2ff;--accent2:#60a5fa;--line:#23284a;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--accent2)}
+.wrap{max-width:1100px;margin:0 auto;padding:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+header{display:flex;align-items:center;gap:16px;margin:12px 0 20px}
+header img{width:40px;height:40px;border-radius:12px}
+nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+footer{margin:24px 0;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1,h2,h3{margin-top:0}h2{margin-top:28px}.card>h2:first-child{margin-top:0}
+p,li,dd{line-height:1.6}
+.tag{color:var(--muted)}.lead{font-size:1.1rem;color:#cdd6f4}
+.btn{display:inline-block;padding:12px 16px;border-radius:12px;background:#2563eb;color:#fff;font-weight:600;text-decoration:none}
+.btn.secondary{background:#243145;color:#cfe1ff;border:1px solid #31415d}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.three img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line)}
+.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:.2rem 0 .8rem}
+.hero .card{background:#12162a}
+dt{font-weight:700;margin-top:16px}dd{margin:6px 0 0;color:#cdd6f4}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);line-height:1.5}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;color:#a7f3d0}
+pre{background:#0b0e1c;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;line-height:1.5}
+@media(max-width:800px){.wrap{padding:16px}.card{padding:18px}table{min-width:0;font-size:.92rem}th,td{padding:8px 6px}td code{overflow-wrap:anywhere}td:first-child code{white-space:nowrap}.cols{grid-template-columns:1fr}.three{grid-template-columns:1fr}.three.shots{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><img src="/discshelf/assets/logo-rounded-512.png" alt=""><strong>Disc Shelf</strong><nav><a href="/discshelf/import">Import guide</a><a href="/discshelf/support">Support</a><a href="/discshelf/privacy">Privacy</a></nav></header>
+
+    <section class="hero card">
+      <div class="cols">
+        <div>
+          <div class="tag">Movie Collection &amp; Wishlist for iPhone</div>
+          <h1>Know what's on your shelf before you buy</h1>
+          <p class="lead">Scan a barcode or type a title, and see whether you already own the movie and in which format.</p>
+          <div class="cta"><span class="btn">Coming soon to the App Store</span><a class="btn secondary" href="/discshelf/support">Contact Support</a></div>
+        </div>
+        <div class="card">
+          <h3>What Disc Shelf does</h3>
+          <ul style="margin:0;padding-left:18px">
+            <li>Shows every format you own: 4K, Blu-ray, Blu-ray 3D and DVD</li>
+            <li>Keeps notes, editions and who borrowed a disc</li>
+            <li>Holds a wishlist with the format and price you want</li>
+            <li>Keeps your library on your iPhone, with no login, ads or tracking</li>
+          </ul>
+        </div>
+      </div>
+      <div class="three">
+        <div class="card"><h3>Check a deal</h3><p class="tag">See if a disc would be a repeat or an upgrade from a lower format.</p></div>
+        <div class="card"><h3>See it all at once</h3><p class="tag">Browse with posters, or switch to a compact table that fits more movies on the screen.</p></div>
+        <div class="card"><h3>Bring your list</h3><p class="tag">Import a list you already have by following the <a href="/discshelf/import">import guide</a>, and export a backup at any time.</p></div>
+      </div>
+    </section>
+    
+    <p class="tag">Movie information and images come from <a href="https://www.themoviedb.org">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <footer><div>© <span id="y">2026</span> Candor Solutions LLC</div><div><a href="/discshelf/import">Import guide</a> • <a href="/discshelf/privacy">Privacy</a> • <a href="/discshelf/support">Support</a></div></footer>
+  </div>
+  <script>document.getElementById('y').textContent = new Date().getFullYear()</script>
+</body>
+</html>

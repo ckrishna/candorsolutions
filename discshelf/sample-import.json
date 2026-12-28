@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "movies": [
+    {
+      "title": "Metropolis",
+      "year": 1927,
+      "imdbID": "tt0017136",
+      "discs": [
+        { "format": "Blu-ray", "edition": "Steelbook" },
+        { "format": "DVD", "lentTo": "Sam", "lentOn": "2026-12-20T00:00:00Z" }
+      ],
+      "notes": "Gift from Alex"
+    },
+    {
+      "title": "Sherlock Jr.",
+      "year": 1924,
+      "wanted": true,
+      "wantedFormat": "4K",
+      "targetPrice": 20
+    }
+  ]
+}

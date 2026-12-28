@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Import Your Movie List — Disc Shelf</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The file format for importing a movie list into Disc Shelf, with an example to copy.">
+  <link rel="canonical" href="https://candorsolutions.us/discshelf/import">
+  <link rel="icon" type="image/png" href="/discshelf/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/discshelf/assets/apple-touch-icon-180.png">
+  <style>
+:root{--bg:#0f1222;--card:#161a2e;--muted:#9aa5b5;--text:#eef2ff;--accent2:#60a5fa;--line:#23284a;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--accent2)}
+.wrap{max-width:900px;margin:0 auto;padding:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+header{display:flex;align-items:center;gap:16px;margin:12px 0 20px}
+header img{width:40px;height:40px;border-radius:12px}
+nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+footer{margin:24px 0;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1,h2,h3{margin-top:0}h2{margin-top:28px}.card>h2:first-child{margin-top:0}
+p,li,dd{line-height:1.6}
+.tag{color:var(--muted)}.lead{font-size:1.1rem;color:#cdd6f4}
+.btn{display:inline-block;padding:12px 16px;border-radius:12px;background:#2563eb;color:#fff;font-weight:600;text-decoration:none}
+.btn.secondary{background:#243145;color:#cfe1ff;border:1px solid #31415d}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.three img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line)}
+.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:.2rem 0 .8rem}
+.hero .card{background:#12162a}
+dt{font-weight:700;margin-top:16px}dd{margin:6px 0 0;color:#cdd6f4}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);line-height:1.5}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;color:#a7f3d0}
+pre{background:#0b0e1c;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;line-height:1.5}
+@media(max-width:800px){.wrap{padding:16px}.card{padding:18px}table{min-width:0;font-size:.92rem}th,td{padding:8px 6px}td code{overflow-wrap:anywhere}td:first-child code{white-space:nowrap}.cols{grid-template-columns:1fr}.three{grid-template-columns:1fr}.three.shots{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><a href="/discshelf/">&larr; Back to Disc Shelf</a></header>
+
+    <main class="card">
+      <h1>Import your movie list</h1>
+      <p>If you already keep a list of your movies, you can add them all at once from a JSON file. JSON is a plain text format, and the example below is ready to copy.</p>
+      <h2>Import a file</h2>
+      <ol><li>Write your list in the format below and save it with a name that ends in <code>.json</code>.</li><li>Put the file on your iPhone, for example by AirDrop or iCloud Drive, and save it in the Files app.</li><li>In Disc Shelf, open <strong>Settings</strong>, tap <strong>Import a list</strong> and choose the file.</li><li>Read the message that follows. It says how many movies and discs were added.</li></ol>
+      <p>When your iPhone is online, the app then looks up posters and details for the movies it can match.</p>
+      <p>Importing only adds. A movie that is already in your library is matched instead of duplicated, blanks are filled in, and nothing you entered is overwritten. Importing the same file twice is safe.</p>
+      <h2>Example to copy</h2>
+      <p>This file adds one movie you own on two discs, one of them lent to a friend, and one movie for your wishlist. You can also <a href="/discshelf/sample-import.json" download>download it</a>.</p>
+      <pre><code>{
+  &quot;version&quot;: 1,
+  &quot;movies&quot;: [
+    {
+      &quot;title&quot;: &quot;Metropolis&quot;,
+      &quot;year&quot;: 1927,
+      &quot;imdbID&quot;: &quot;tt0017136&quot;,
+      &quot;discs&quot;: [
+        { &quot;format&quot;: &quot;Blu-ray&quot;, &quot;edition&quot;: &quot;Steelbook&quot; },
+        { &quot;format&quot;: &quot;DVD&quot;, &quot;lentTo&quot;: &quot;Sam&quot;, &quot;lentOn&quot;: &quot;2026-12-20T00:00:00Z&quot; }
+      ],
+      &quot;notes&quot;: &quot;Gift from Alex&quot;
+    },
+    {
+      &quot;title&quot;: &quot;Sherlock Jr.&quot;,
+      &quot;year&quot;: 1924,
+      &quot;wanted&quot;: true,
+      &quot;wantedFormat&quot;: &quot;4K&quot;,
+      &quot;targetPrice&quot;: 20
+    }
+  ]
+}
+</code></pre>
+      <p>The file always starts with <code>&quot;version&quot;: 1</code>, followed by the list of <code>movies</code>.</p>
+      <h2>What you can include for each movie</h2>
+      <p>Only the title is required. Leave out anything you don't know.</p>
+      <div class="scroll"><table><thead><tr><th>Field</th><th>What to write</th><th>Example</th></tr></thead><tbody><tr><td><code>title</code></td><td>The movie's title. Required.</td><td><code>&quot;Metropolis&quot;</code></td></tr>
+<tr><td><code>year</code></td><td>Release year, without quotes. It helps the app find the right film.</td><td><code>1927</code></td></tr>
+<tr><td><code>imdbID</code></td><td>The part of the movie's IMDb address that starts with <code>tt</code>. This is the surest way to match the right film.</td><td><code>&quot;tt0017136&quot;</code></td></tr>
+<tr><td><code>discs</code></td><td>The discs you own, one entry for each format or copy.</td><td>See the next table</td></tr>
+<tr><td><code>notes</code></td><td>Any personal note.</td><td><code>&quot;Gift from Alex&quot;</code></td></tr>
+<tr><td><code>wanted</code></td><td><code>true</code> puts the movie on your wishlist.</td><td><code>true</code></td></tr>
+<tr><td><code>wantedFormat</code></td><td>The format you want to buy.</td><td><code>&quot;4K&quot;</code></td></tr>
+<tr><td><code>targetPrice</code></td><td>The price you want to buy under, without quotes or a currency sign.</td><td><code>20</code></td></tr></tbody></table></div>
+      <h2>What you can include for each disc</h2>
+      <div class="scroll"><table><thead><tr><th>Field</th><th>What to write</th><th>Example</th></tr></thead><tbody><tr><td><code>format</code></td><td>Required. Exactly one of <code>&quot;4K&quot;</code>, <code>&quot;Blu-ray&quot;</code>, <code>&quot;Blu-ray 3D&quot;</code> or <code>&quot;DVD&quot;</code>, with the same capital letters.</td><td><code>&quot;4K&quot;</code></td></tr>
+<tr><td><code>edition</code></td><td>Edition or packaging.</td><td><code>&quot;Steelbook&quot;</code></td></tr>
+<tr><td><code>barcode</code></td><td>The digits under the barcode, in quotes.</td><td><code>&quot;012345678905&quot;</code></td></tr>
+<tr><td><code>lentTo</code></td><td>Who has it, if you lent it out.</td><td><code>&quot;Sam&quot;</code></td></tr>
+<tr><td><code>lentOn</code></td><td>The date you lent it, written exactly in this style.</td><td><code>&quot;2026-12-20T00:00:00Z&quot;</code></td></tr></tbody></table></div>
+      <p>If a case holds both a 4K disc and a Blu-ray, list two discs.</p>
+      <h2>If the import doesn't work</h2>
+      <div class="scroll"><table><thead><tr><th>What you see</th><th>What to check</th></tr></thead><tbody><tr><td>The app says it can't read the file</td><td><code>&quot;version&quot;: 1</code> is at the top. Every disc has a format from the table, spelled exactly. Years and prices have no quotes around them. Every entry except the last in a list ends with a comma.</td></tr>
+<tr><td>A movie was imported but you can't find it</td><td>It has no discs and isn't marked <code>&quot;wanted&quot;: true</code>, so it shows in neither the library nor the wishlist. Add one of them and import again.</td></tr>
+<tr><td>A movie has the wrong poster or details</td><td>Open the movie, tap <strong>Edit</strong>, correct its IMDb ID and refresh it.</td></tr>
+<tr><td>You have a spreadsheet or CSV file</td><td>The app can't read those directly. Convert the list to the format above first.</td></tr></tbody></table></div>
+      <p>To see your own library in this format, use <strong>Export a backup</strong> in Settings. Backups contain a few extra fields, such as genre and director, which you don't need to write yourself.</p>
+    </main>
+    <footer><div>© <span id="y">2026</span> Candor Solutions LLC</div><div><a href="/discshelf/import">Import guide</a> • <a href="/discshelf/privacy">Privacy</a> • <a href="/discshelf/support">Support</a></div></footer>
+  </div>
+  <script>document.getElementById('y').textContent = new Date().getFullYear()</script>
+</body>
+</html>
