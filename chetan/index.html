@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Chetan Krishna</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chetan Krishna is a technical problem solver living in the Bay Area, California.">
+  <meta name="theme-color" content="#f3f3f3">
+  <link rel="canonical" href="https://candorsolutions.us/chetan/">
+  <meta property="og:title" content="Chetan Krishna">
+  <meta property="og:description" content="I’m a technical problem solver living in the Bay Area, California.">
+  <meta property="og:image" content="https://candorsolutions.us/chetan/assets/chetan.jpg">
+  <link rel="icon" type="image/png" href="/assets/candor-logo.png">
+  <style>
+    @font-face{font-family:"Instrument Sans";src:url(assets/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+    :root{--paper:#f3f3f3;--ink:#14163a;--navy:#1c1f63;--rule:#3b3f8c;--soft:#c9cdf0;--mint:#86dcb0}
+    *{box-sizing:border-box;min-width:0}
+    body{margin:0;background:var(--navy);color:#fff;font:17px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+    a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:.2em}
+    a:hover{text-decoration-thickness:3px}
+    :focus-visible{outline:3px solid var(--mint);outline-offset:4px;border-radius:4px}
+    h1,h2,h3,p,ul{margin:0;padding:0}
+    .me{background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
+    .me :focus-visible{outline-color:var(--navy)}
+    .hello{padding:28px clamp(20px,3.4vw,52px) 48px}
+    .home{display:inline-block;padding:8px 0;font-size:15px}
+    h1{font-size:clamp(38px,4vw,60px);line-height:1.03;letter-spacing:-.03em;font-weight:700;margin:clamp(14px,3vh,34px) 0 14px}
+    .hello p{font-size:clamp(18px,1.45vw,21px);line-height:1.45;max-width:30em}
+    .hi{display:flex;align-items:center;gap:.3em}
+    .hi img{width:1.5em;height:1.5em;border-radius:50%;border:2px solid var(--ink)}
+    .hello section{margin-top:clamp(36px,7vh,64px)}
+    main{padding:clamp(40px,7vh,84px) clamp(20px,5vw,84px) 40px}
+    h2{font-size:clamp(28px,2.7vw,38px);line-height:1.1;letter-spacing:-.02em;margin-bottom:14px}
+    main h2{font-size:clamp(32px,4vw,60px);line-height:1.06;letter-spacing:-.03em;max-width:12em;margin-bottom:20px}
+    main p{font-size:clamp(19px,1.7vw,24px);color:var(--soft)}
+    main a{color:var(--mint)}
+    .touch{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:18px}
+    .touch a{padding:8px 0}
+    footer{margin-top:64px;color:var(--soft);font-size:15px}
+    @media (min-width:860px){
+      body{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+      .me{position:sticky;top:0;height:100vh;overflow:auto}
+      .hello{margin:auto 0;padding-block:72px 48px}
+      .home{position:absolute;top:28px}
+      main{align-self:center}
+    }
+  </style>
+</head>
+<body>
+  <header class="me">
+    <div class="hello">
+      <a class="home" href="/">Candor Solutions</a>
+      <h1><span class="hi">Hello, I’m <img src="assets/chetan.jpg" width="480" height="480" alt=""></span> Chetan Krishna</h1>
+      <p>I’m a technical problem solver living in the Bay Area, California. I work as an M&amp;A Integrations Program Manager at a large software company.</p>
+      <section aria-labelledby="touch">
+        <h2 id="touch">Get in touch</h2>
+        <div class="touch">
+          <a href="mailto:chetan@candorsolutions.us">chetan@candorsolutions.us</a>
+          <a href="https://www.linkedin.com/in/chetan-krishna/">LinkedIn</a>
+          <a href="https://github.com/ckrishna">GitHub</a>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="made">
+      <h2 id="made">In my spare time, I like to build things</h2>
+      <p>Check out <a href="/#made">what I’ve been up to</a>.</p>
+    </section>
+
+    <footer>© <span id="y">2026</span> Chetan Krishna</footer>
+  </main>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
